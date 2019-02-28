@@ -9,6 +9,7 @@ Each Extension should handle bulk activity and maintain logs of each activity.
 This extension will provide facility to queue data and process queue as per priority.
 Data will be deleted from queue once its executed successfully and log will be stored log file.
 
+@Todo
 ![Job Queue](https://drive.google.com/file/d/1HP_1U43mx63j86tJ7WfB2vLkuBJNv7C6/view?usp=sharing)
 
 We have different use cases where we need to queue.
@@ -152,7 +153,7 @@ Consume will dequeue the message and send it to consumer.
 - [Consumer Implementation](xonsumer-implementation)
 - [Cron setup](cron-setup)
 
-### Consumer Implementation
+### Consumer Implementation [IN - PROGRESS]
 Let's consider we have set the *client* value as *core.email*. Here, plugin is name *core* and consumer name is *email*. 
 Following are the steps to create the message consumer for this client. 
 
