@@ -149,18 +149,23 @@ $TJQueueProduce->produce();
 ```
 
 ## Consume Message
-Consume will dequeue the message and send it to consumer. 
+Consume will dequeue the message and send it to consume class. 
 - [Consumer Implementation](xonsumer-implementation)
 - [Cron setup](cron-setup)
 
 ### Consumer Implementation [IN - PROGRESS]
-Let's consider we have set the *client* value as *core.email*. Here, plugin is name *core* and consumer name is *email*. 
-Following are the steps to create the message consumer for this client. 
+Let's consider we have set the **client** value as **core.email**. TjQueue will explode the client by dot(.) and consider
+- Plugin name:- **core** 
+- Consumer name:- **email**
+Based on these client details TjQueue derive the 
+- Class name (E.g Tjqueue**CoreEmail**)
+- File name as consumer name (E.g email.php)
+- Class File path: /plugins/tjqueue/{PLUGIN NAME}/consumers/{CONSUMER NAME}.php 
+ (E.g /plugins/tjqueue/core/consumers/email.php)
+- This file should have menthod **consume**
 
-* Create a plugin of group type *tjqueue* with name *core*
-* Create folder *consumers* inside *core* plugin.
-* Create file *email.php* inside *consumers* folder.
-* Put following code in plugin.
+Refer the following code to implement message consumer class
+
 ```php
 <?php
 // No direct access
@@ -169,11 +174,11 @@ defined('_JEXEC') or die;
 class TjQueuePluginNameConsumerName  // E.g TjqueueCoreEmail  
 {
 	/**
-	 * Method the consume the Job/Message
+	 * Method the consume the Message
 	 *
 	 * @param   string  $message  A Message
 	 *
-	 * @return  boolean  This method should return acknowledgement flag, if true then it will assume message is consumed successfuly and it can be removed from queue. If false then message consumption failed and needs to reprocess.
+	 * @return  boolean  This method should return acknowledgement flag, If 'true' then it will assume message is consumed successfuly and it can be removed from queue. If 'false' then message consumption failed and needs to reprocess.
 	 *
 	 * @since 0.0.1
 	 */
@@ -191,20 +196,15 @@ class TjQueuePluginNameConsumerName  // E.g TjqueueCoreEmail
 ```
 
 ### Cron Setup
-TJQueue comes with default Joomla cli script which dequeue the message and send the to consume class. It derive the consume class name from client which is set in message property. 
-E.g property value set to 'core.email'
-Here 'core' is name of plugin of group *tjqueue* and *email* is the file name which is inside plugins/tjqueue/{pluginName}/consumers/
-e.g plugins/tjqueue/core/email.php 
+TJQueue comes with Joomla cli script which dequeue the message and send the to consumer.
 
-Cli script will call the consume method written in consumer class file.
-
-Cron command
+**Cron url**
 `
-php JOOMLA_SITE/cli/tjqueue.php TOPIC_NAME JOBS_LIMIT
+php JOOMLA_SITE/cli/tjqueue.php TOPIC_NAME MESSAGES_LIMIT
 `
 #### Parameters
  * TOPIC_NAME: Name of the topic from which Jobs/Messages to read. 
    In case of *AWS SQS* this is the queue name.
-* JOBS_LIMIT (optional): Number of Jobs/Messages to read from queue.
+* MESSAGES_LIMIT (optional): Number of Messages to read from queue.
   Default 50. 
 
