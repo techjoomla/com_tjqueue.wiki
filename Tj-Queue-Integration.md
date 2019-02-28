@@ -150,7 +150,7 @@ $TJQueueProduce->produce();
 
 ## Consume Message
 Consume will dequeue the message and send it to consume class. 
-- [Consumer Implementation](xonsumer-implementation)
+- [Consumer Implementation](consumer-implementation)
 - [Cron setup](cron-setup)
 
 ### Consumer Implementation [IN - PROGRESS]
@@ -162,7 +162,7 @@ Based on these client details TjQueue derive the
 - File name as consumer name (E.g email.php)
 - Class File path: /plugins/tjqueue/{PLUGIN NAME}/consumers/{CONSUMER NAME}.php 
  (E.g /plugins/tjqueue/core/consumers/email.php)
-- This file should have menthod **consume**
+- This file should have method **consume**
 
 Refer the following code to implement message consumer class
 
@@ -178,7 +178,7 @@ class TjQueuePluginNameConsumerName  // E.g TjqueueCoreEmail
 	 *
 	 * @param   string  $message  A Message
 	 *
-	 * @return  boolean  This method should return acknowledgement flag, If 'true' then it will assume message is consumed successfuly and it can be removed from queue. If 'false' then message consumption failed and needs to reprocess.
+	 * @return  boolean  This method should return acknowledgement flag, If 'true' then it will assume message is consumed successfully and it can be removed from queue. If 'false' then message consumption failed and needs to reprocess.
 	 *
 	 * @since 0.0.1
 	 */
@@ -207,4 +207,5 @@ php JOOMLA_SITE/cli/tjqueue.php TOPIC_NAME MESSAGES_LIMIT
    In case of *AWS SQS* this is the queue name.
 * MESSAGES_LIMIT (optional): Number of Messages to read from queue.
   Default 50. 
+
 
