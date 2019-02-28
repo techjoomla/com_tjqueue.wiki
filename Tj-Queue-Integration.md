@@ -196,7 +196,7 @@ class TjQueuePluginNameConsumerName  // E.g TjqueueCoreEmail
 ```
 
 ### Cron Setup
-TJQueue comes with Joomla cli script which dequeue the message and send the to consumer.
+TJQueue comes with Joomla cli script which dequeue the message and send it to consumer.
 
 **Cron url**
 `
