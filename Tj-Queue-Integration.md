@@ -199,9 +199,14 @@ class TjQueuePluginNameConsumerName  // E.g TjqueueCoreEmail
 TJQueue comes with Joomla cli script which dequeue the message and send it to consumer.
 
 **Cron url**
-`
-php JOOMLA_SITE/cli/tjqueue.php TOPIC_NAME MESSAGES_LIMIT
-`
+```javascript
+
+php JOOMLA_SITE/cli/tjqueue.php -t TOPIC_NAME -n MESSAGES_LIMIT
+
+OR
+
+php JOOMLA_SITE/cli/tjqueue.php --topic="TOPIC_NAME" --n="MESSAGES_LIMIT"
+```
 #### Parameters
  * TOPIC_NAME: Name of the topic from which Jobs/Messages to read. 
    In case of *AWS SQS* this is the queue name.
