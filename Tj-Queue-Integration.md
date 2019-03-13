@@ -151,7 +151,7 @@ $TJQueueProduce->produce();
 * [Cron setup](#cron-setup)
 
 ### Writing consumer class
-TjQueue dequeue the message and send it to consume class, So now it's upto the consumer calss to how to consume message. 
+TjQueue dequeues the message and sends it to consume class, So now it's up to the consumer class to how to consume the message. 
 TjQueue derive the consumer class name and class file path from **client** value. Let's see an example 
 **E.g** client = core.email. 
 TjQueue explode's the **client** by dot(.) operator. So here
@@ -193,6 +193,7 @@ class TjQueuePluginNameConsumerName  // E.g TjqueueCoreEmail
 ```
 ### Message Properties
 Message object have getter's method to read the properties that set while crafting the message.
+* Body
 * Timestamp
 * Content type
 * Custom Message id
@@ -200,6 +201,7 @@ Message object have getter's method to read the properties that set while crafti
 * Properties
 ```php
 <?php
+$messageBody      = $message->getBody();
 $aCustomMessageId = $message->getCustomMessageId(); 
 $timestamp        = $message->getTimestamp(); 
 $contentType      = $message->getContentType(); 
