@@ -146,20 +146,21 @@ $TJQueueProduce->produce();
 ```
 
 ## Consume Message
-- [Consumer Implementation](consumer-implementation)
-- [Cron setup](cron-setup)
+* [Write consumer class](#Writing-consumer-class)
+* [Message Properties](#message-properties)
+* [Cron setup](#cron-setup)
 
-### Consumer Implementation
+### Writing consumer class
 TjQueue dequeue the message and send it to consume class, So now it's upto the consumer calss to how to consume message. 
 TjQueue derive the consumer class name and class file path from **client** value. Let's see an example 
 **E.g** client = core.email. 
 TjQueue explode's the **client** by dot(.) operator. So here
-- Plugin name:- **core** 
-- File name:- **email.php**
-- Class name (E.g Tjqueue**CoreEmail**)
-- File path: /plugins/tjqueue/{PLUGIN_NAME}/consumers/{CONSUMER_NAME}.php 
- (E.g /plugins/tjqueue/**core**/consumers/**email.php**)
-- And this file should have method **consume**
+* Plugin name:- **core** 
+* File name:- **email.php**
+* Class name (E.g Tjqueue**CoreEmail**)
+* File path: /plugins/tjqueue/{PLUGIN_NAME}/consumers/{CONSUMER_NAME}.php.
+  **E.g** /plugins/tjqueue/**core**/consumers/**email.php**
+* This class file should have method **consume**
 
 Refer the following code to implement message consumer class
 ```php
@@ -190,9 +191,13 @@ class TjQueuePluginNameConsumerName  // E.g TjqueueCoreEmail
        }
 }
 ```
-### Get the message properties
+### Message Properties
 Message object have getter's method to read the properties that set while crafting the message.
-#### Timestamp, Content type, Message id, Property
+* Timestamp
+* Content type
+* Custom Message id
+* Property
+* Properties
 ```php
 <?php
 $aCustomMessageId = $message->getCustomMessageId(); 
@@ -204,9 +209,7 @@ $property         = $message->getProperty('propertyName');
 
 
 ### Cron Setup
-TjQueue comes with Joomla CLI script which dequeues the message and sends it to the consumer.
-
-**Cron URL**
+TjQueue comes with Joomla CLI script which dequeues the message and sends it to the consumer class.
 ```php
 php JOOMLA_SITE/cli/tjqueue.php -t TOPIC_NAME -n MESSAGES_LIMIT
 
@@ -214,7 +217,7 @@ OR
 
 php JOOMLA_SITE/cli/tjqueue.php --topic="TOPIC_NAME" --n="MESSAGES_LIMIT"
 ```
-#### Parameters
+#### Cron parameters
  * TOPIC_NAME: Name of the topic from which messages to read. 
    In case of *AWS SQS* this is the queue name.
 * MESSAGES_LIMIT (optional): Number of Messages to read from the queue(Default 50).
