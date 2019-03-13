@@ -12,9 +12,8 @@ Data will be deleted from the queue once it's executed successfully and the log 
 We have different use cases where we need to queue.
 Each provider will have separate cron URL with the provider name in URL.
 E.g 
-1. Tj notification email
-2. Jmail alert
-3. JTicketing email
+1. Tjnotification emails
+2. Jmail alerts
 
 # Implementation Details
 ---
