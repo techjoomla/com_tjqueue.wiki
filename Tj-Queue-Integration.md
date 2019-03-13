@@ -1,16 +1,16 @@
 # Tj Queue 
 
 ## Background 
-Currently, many of our extension sends notifications instantly which could creates a problem while processing bulk notifications. Also, there is no log to identify whether notification is processed. 
+Currently, many of our extension sends notifications instantly which could create a problem while processing bulk notifications. Also, there is no log to identify whether the notification is processed. 
 
 Each Extension should handle bulk activity and maintain logs of each activity.
 
 ## Solution
 This extension will provide facility to queue data and process queue as per priority.
-Data will be deleted from queue once its executed successfully and log will be stored log file.
+Data will be deleted from the queue once it's executed successfully and the log will be stored log file.
 ![Job Queue](https://user-images.githubusercontent.com/15344223/54255141-d565f180-457c-11e9-88f5-e0ea440ac786.png)
 We have different use cases where we need to queue.
-Each provider will have separate cron url with provider name in url.
+Each provider will have separate cron URL with the provider name in URL.
 E.g 
 1. Tj notification email
 2. Jmail alert
@@ -84,7 +84,7 @@ $TJQueueProduce->produce();
 
 The message may have an expiration or TTL (time to live). 
 The message is removed from the queue if the expiration exceeded but the message has not been consumed.
-For example it make sense to send a forgot password email within first few minutes, nobody needs it in an hour.
+For example, it makes sense to send a forgot password email within the first few minutes, nobody needs it in an hour.
 
 ```php
 <?php
@@ -126,7 +126,7 @@ $TJQueueProduce->produce();
 ### Timestamp, Content type, Message id
 
 Those are self describing things. 
-Usually they are set by Client so you don't have to worry about them. 
+Usually, they are set by Client so you don't have to worry about them. 
 If you do not like what Client set you can always set custom values:
  
 ```php
@@ -146,23 +146,22 @@ $TJQueueProduce->produce();
 ```
 
 ## Consume Message
-Consume will dequeue the message and send it to consume class. 
 - [Consumer Implementation](consumer-implementation)
 - [Cron setup](cron-setup)
 
-### Consumer Implementation [IN - PROGRESS]
-Let's consider we have set the **client** value as **core.email**. TjQueue will explode the client by dot(.) and consider
+### Consumer Implementation
+TjQueue dequeue the message and send it to consume class, So now it's upto the consumer calss to how to consume message. 
+TjQueue derive the consumer class name and class file path from **client** value. Let's see an example 
+**E.g** client = core.email. 
+TjQueue explode's the **client** by dot(.) operator. So here
 - Plugin name:- **core** 
-- Consumer name:- **email**
-Based on these client details TjQueue derive the 
+- File name:- **email.php**
 - Class name (E.g Tjqueue**CoreEmail**)
-- File name as consumer name (E.g email.php)
-- Class File path: /plugins/tjqueue/{PLUGIN NAME}/consumers/{CONSUMER NAME}.php 
- (E.g /plugins/tjqueue/core/consumers/email.php)
-- This file should have method **consume**
+- File path: /plugins/tjqueue/{PLUGIN_NAME}/consumers/{CONSUMER_NAME}.php 
+ (E.g /plugins/tjqueue/**core**/consumers/**email.php**)
+- And this file should have method **consume**
 
 Refer the following code to implement message consumer class
-
 ```php
 <?php
 // No direct access
@@ -181,23 +180,34 @@ class TjQueuePluginNameConsumerName  // E.g TjqueueCoreEmail
 	 */
 	public function consume($message)
 	{
-	    $job = $message->getBody();
+	    $messageBody = $message->getBody();
 		/*
 		 * Consume message code goes here.
 		 */
 	
-	    // Send acknowledgement flag based to consumption success/failed
-        return true/false;
+	    // Send acknowledgment flag based to consumption success/failed
+            return true/false;
+       }
 }
-
+```
+### Get the message properties
+Message object have getter's method to read the properties that set while crafting the message.
+#### Timestamp, Content type, Message id, Property
+```php
+<?php
+$aCustomMessageId = $message->getCustomMessageId(); 
+$timestamp        = $message->getTimestamp(); 
+$contentType      = $message->getContentType(); 
+$property         = $message->getProperty('propertyName'); 
+?>
 ```
 
+
 ### Cron Setup
-TJQueue comes with Joomla cli script which dequeue the message and send it to consumer.
+TjQueue comes with Joomla CLI script which dequeues the message and sends it to the consumer.
 
-**Cron url**
-```javascript
-
+**Cron URL**
+```php
 php JOOMLA_SITE/cli/tjqueue.php -t TOPIC_NAME -n MESSAGES_LIMIT
 
 OR
@@ -205,9 +215,6 @@ OR
 php JOOMLA_SITE/cli/tjqueue.php --topic="TOPIC_NAME" --n="MESSAGES_LIMIT"
 ```
 #### Parameters
- * TOPIC_NAME: Name of the topic from which Jobs/Messages to read. 
+ * TOPIC_NAME: Name of the topic from which messages to read. 
    In case of *AWS SQS* this is the queue name.
-* MESSAGES_LIMIT (optional): Number of Messages to read from queue.
-  Default 50. 
-
-
+* MESSAGES_LIMIT (optional): Number of Messages to read from the queue(Default 50).
