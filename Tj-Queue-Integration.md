@@ -8,10 +8,7 @@ Each Extension should handle bulk activity and maintain logs of each activity.
 ## Solution
 This extension will provide facility to queue data and process queue as per priority.
 Data will be deleted from queue once its executed successfully and log will be stored log file.
-
-@Todo
-![Job Queue](https://drive.google.com/file/d/1HP_1U43mx63j86tJ7WfB2vLkuBJNv7C6/view?usp=sharing)
-
+![Job Queue](https://user-images.githubusercontent.com/15344223/54255141-d565f180-457c-11e9-88f5-e0ea440ac786.png)
 We have different use cases where we need to queue.
 Each provider will have separate cron url with provider name in url.
 E.g 
