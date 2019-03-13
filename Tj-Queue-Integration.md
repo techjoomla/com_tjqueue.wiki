@@ -194,11 +194,10 @@ class TjQueuePluginNameConsumerName  // E.g TjqueueCoreEmail
 ### Message Properties
 Message object have getter's method to read the properties that set while crafting the message.
 * Body
+* Custom Message id
 * Timestamp
 * Content type
-* Custom Message id
 * Property
-* Properties
 ```php
 <?php
 $messageBody      = $message->getBody();
