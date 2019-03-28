@@ -1,6 +1,4 @@
-
-
-# Implementation Details
+# TjQueue integrations steps
 * [Installation & configuration](#installation-and-configuration)
 * [Produce Message](#produce-message)
 * [Consume Message](#consume-message)
