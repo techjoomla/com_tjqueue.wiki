@@ -6,11 +6,11 @@
 * [Consume Message](#consume-message)
 
 ## Installation and configuration
-* Installation instructions
+* Installation
   - Backup your Joomla site using tools like Akeeba Backup before installation
   - Install TjQueue package. 
 
-* Configuration instructions
+* Configuration
    
   | Config Name | Description  |
   | -- | -- |
