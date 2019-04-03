@@ -3,6 +3,8 @@
 * [Produce Message](#produce-message)
 * [Consume Message](#consume-message)
 
+**_Note_**- php7.1 or higher version needed to run Tjqueue.
+
 ## Installation and configuration
 * Installation
   - Backup your Joomla site using tools like Akeeba Backup before installation
